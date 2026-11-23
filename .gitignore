@@ -1,0 +1,9 @@
+# CMake / Visual Studio build output
+out/
+build/
+
+# Visual Studio cache and user settings
+.vs/
+*.user
+CMakeSettings.json.user
+CMakeUserPresets.json
