@@ -25,3 +25,31 @@ else()
     target_compile_options(nbody_core PRIVATE -Wall -Wextra -Wpedantic)
     target_compile_options(nbody PRIVATE -Wall -Wextra -Wpedantic)
 endif()
+
+#fetchcontent_declare declares the content population
+include(FetchContent)
+FetchContent_Declare(
+    googletest
+    GIT_REPOSITORY https://github.com/google/googletest.git
+    GIT_TAG v1.18.0
+)
+
+#prevents compiler linker errors
+set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+#fetchcontent_makeavailable ensures the dependencies have been populated 
+FetchContent_MakeAvailable(googletest)
+
+enable_testing()
+
+add_executable(
+    first_test
+    tests/first_test.cc
+)
+target_include_directories(first_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+
+target_link_libraries(
+    first_test
+    GTest::gtest_main
+)
+include(GoogleTest)
+gtest_discover_tests(first_test)
