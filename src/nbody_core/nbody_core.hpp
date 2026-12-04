@@ -1,4 +1,5 @@
 #pragma once
+//declaration 
 
 namespace nbody {
 

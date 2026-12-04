@@ -2,5 +2,5 @@
 
 
 int main() {
-	std::cout << "s";
+	std::cout << "N-body simulator (milestone 0) " << "\n";
 }
