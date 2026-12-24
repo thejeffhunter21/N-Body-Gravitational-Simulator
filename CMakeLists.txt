@@ -1,6 +1,8 @@
-cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.21)
 
 project(nbody LANGUAGES CXX)
+
+enable_testing()
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -39,8 +41,6 @@ set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 #fetchcontent_makeavailable ensures the dependencies have been populated 
 FetchContent_MakeAvailable(googletest)
 
-enable_testing()
-
 add_executable(
     first_test
     tests/first_test.cc
@@ -53,3 +53,7 @@ target_link_libraries(
 )
 include(GoogleTest)
 gtest_discover_tests(first_test)
+
+if(PROJECT_IS_TOP_LEVEL)
+    add_subdirectory(tests)
+endif()
