@@ -7,3 +7,4 @@ build/
 *.user
 CMakeSettings.json.user
 CMakeUserPresets.json
+clau
