@@ -1,65 +1,68 @@
 #pragma once
-namespace nbody::vec3 {
+#include <limits>
+namespace nbody {
 	//struct to hold 3 axis variable
-	struct vec3 {
+	struct Vec3 {
 		double x = 0.0;
 		double y = 0.0;
 		double z = 0.0;
 		
 	};
-	//add vectors
-	inline vec3 add(const vec3& a, const vec3& b) {
-		vec3 result;
-		result.x = a.x + b.x;
-		result.y = a.y + b.y;
-		result.z = a.z + b.z;
-		return result;
-	}
-	//subtract vectors
-	inline vec3 subtract(const vec3& a, const vec3& b) {
-		vec3 result;
-		result.x = a.x - b.x;
-		result.y = a.y - b.y;
-		result.z = a.z - b.z;
-		return result;
-	}
-	//multiplication by scalar
-	inline vec3 scalar(const vec3& a, const double& k) {
-		vec3 result;
-		result.x = k * a.x;
-		result.y = k * a.y;
-		result.z = k * a.z;
-		return result; 
-	}
-	//dot product
-	inline double dot(const vec3& a, const vec3& b) {
-		return (a.x * b.x) + (a.y * b.y) + (a.z * b.z); 
-	}
-	//norm or the length 
-	inline vec3 norm(const vec3& a, const vec3& b) {
-		vec3 result;
-		
-
-	}
-	inline double sqrt(const double& x, const double& tolerance = 1e-12) {
-		if (x < 0.0) {
-			return 0.0 / 0.0;
+	namespace Vec3_op{
+		//add vectors
+		inline Vec3 add(const Vec3& a, const Vec3& b) {
+			Vec3 result;
+			result.x = a.x + b.x;
+			result.y = a.y + b.y;
+			result.z = a.z + b.z;
+			return result;
 		}
-		if (s == 0.0) {
-			return 0.0;
+		//subtract vectors
+		inline Vec3 subtract(const Vec3& a, const Vec3& b) {
+			Vec3 result;
+			result.x = a.x - b.x;
+			result.y = a.y - b.y;
+			result.z = a.z - b.z;
+			return result;
 		}
-		double x = (S >= 1.0) ? S : 1.0;
+		//multiplication by scalar
+		inline Vec3 scalar(const Vec3& a, const double& k) {
+			Vec3 result;
+			result.x = k * a.x;
+			result.y = k * a.y;
+			result.z = k * a.z;
+			return result; 
+		}
+		//dot product
+		inline double dot(const Vec3& a, const Vec3& b) {
+			return (a.x * b.x) + (a.y * b.y) + (a.z * b.z); 
+		}
 
-		while (true) {
-			double next_x = 0.5 * (x + S / x);
-			double diff = next_x - x;
-			if (diff < 0.0) {
-				diff = -diff; // Manual absolute value without <cmath>
+		// Newton's method square root (no <cmath>)
+		//this is jsut an exercise to practice coding. actual simulation will use cmath sqrt
+		inline double newtons_sqrt(const double& S) {
+			if (S < 0.0 || S != S) {           // negative or NaN input
+				return std::numeric_limits<double>::quiet_NaN();
 			}
-			if (diff <= tolerance) {
-				return next_x;
+			if (S == 0.0 || S == std::numeric_limits<double>::infinity()) {
+				return S;
 			}
-			x = next_x;
+			// Start at or above the true root: max(S, 1) >= sqrt(S)
+			double x = (S >= 1.0) ? S : 1.0;
+
+			// Starting above the root, Newton's iterates decrease monotonically.
+			// Stop as soon as they stop decreasing -> always terminates, full precision.
+			while (true) {
+				double next_x = 0.5 * (x + S / x);
+				if (next_x >= x) {
+					return x;
+				}
+				x = next_x;
+			}
+		}
+			//magnitude (length) of a single vector
+		inline double magnitude(const Vec3& a) {
+			return newtons_sqrt(dot(a, a));
 		}
 	}
  }
